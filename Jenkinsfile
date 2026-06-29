@@ -1,15 +1,13 @@
 pipeline {
     agent any
 
-    tools {
-        maven 'Maven'
-    }
-
     stages {
 
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/regula-sanjay/jenkins-demo1.git'
+                git branch: 'master',
+                    credentialsId: 'Git-hub',
+                    url: 'https://github.com/regula-sanjay/jenkins-demo1.git'
             }
         }
 
